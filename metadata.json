@@ -1,0 +1,8 @@
+{
+  "name": "KM ครู คศ.3 โรงเรียนนครสวรรค์",
+  "description": "ระบบจัดการความรู้ (KM) และคลังหลักฐานผลงาน นางสาวพัชรา ทาเอื้อ โรงเรียนนครสวรรค์ เชื่อมต่อ Google Drive และ Google Docs",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

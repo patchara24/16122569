@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KM ครูพัชรา ทาเอื้อ · โรงเรียนนครสวรรค์</title>
+    <meta
+      name="description"
+      content="ระบบจัดการความรู้ (KM) และคลังหลักฐานผลงาน นางสาวพัชรา ทาเอื้อ โรงเรียนนครสวรรค์ เชื่อมต่อ Google Drive และ Google Docs"
+    />
+    <meta property="og:title" content="KM ครูพัชรา ทาเอื้อ · โรงเรียนนครสวรรค์" />
+    <meta
+      property="og:description"
+      content="ระบบจัดการความรู้ (KM) และคลังหลักฐานผลงาน นางสาวพัชรา ทาเอื้อ โรงเรียนนครสวรรค์"
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/index.css" />
+    <script>
+      window.addEventListener(
+        'error',
+        function (e) {
+          var m = e && e.message ? String(e.message) : '';
+          if (
+            m.indexOf('ResizeObserver loop completed with undelivered notifications') !== -1 ||
+            m.indexOf('ResizeObserver loop limit exceeded') !== -1
+          ) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+          }
+        },
+        true
+      );
+    </script>
+  </head>
+  <body class="bg-white text-black antialiased selection:bg-[#742B90] selection:text-white">
+    <a
+      href="#main-viewport"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-[#742B90] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white focus:shadow-lg"
+    >ข้ามไปยังเนื้อหาหลัก</a>
+    <div id="app-shell" class="flex min-h-screen flex-col bg-white text-black">
+      <!-- แถบนำทางส่วนบน 3 ส่วน (HTML5 Header) -->
+      <header id="top-header" class="sticky top-0 z-30 border-b border-zinc-200 bg-white no-print"></header>
+
+      <!-- พื้นที่ทำงานหลัก (Sidebar + Main Viewport) -->
+      <div class="mx-auto flex w-full max-w-[1440px] flex-1">
+        <!-- แถบเมนูด้านซ้าย (Desktop Sidebar) -->
+        <aside
+          id="desktop-sidebar"
+          aria-label="แถบนำทางด้านซ้าย"
+          class="hidden w-[296px] shrink-0 border-r border-zinc-200 bg-[#FAF6FB] lg:block no-print"
+        >
+          <div id="desktop-sidebar-scroll" class="sticky top-16 h-[calc(100vh-4rem)]"></div>
+        </aside>
+
+        <!-- แถบเมนูด้านซ้ายสำหรับมือถือ (Mobile Drawer) -->
+        <div id="mobile-drawer" class="fixed inset-0 z-40 hidden lg:hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-label="เมนูนำทาง">
+          <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/40"></div>
+          <aside id="mobile-sidebar-host" aria-label="แถบนำทางมือถือ" class="relative z-10 h-full w-72 bg-white shadow-xl"></aside>
+        </div>
+
+        <!-- เนื้อหาหลัก -->
+        <main id="main-viewport" tabindex="-1" class="min-w-0 flex-1 bg-white p-3 pb-6 sm:pb-8 focus:outline-none"></main>
+      </div>
+
+      <!-- ส่วนท้ายเว็บไซต์ -->
+      <footer id="app-footer" class="border-t border-zinc-200 bg-zinc-50 px-6 py-4 text-xs text-zinc-600 no-print"></footer>
+    </div>
+
+    <!-- หน้าต่างยืนยันการทำรายการ / ขยายภาพ / แก้ไขตารางสอน -->
+    <div id="modal-root"></div>
+
+    <!-- แถบแจ้งเตือนสถานะ -->
+    <div
+      id="toast-root"
+      role="status"
+      aria-live="polite"
+      class="hidden fixed bottom-5 right-5 z-50 rounded-lg bg-black px-4 py-3 text-xs font-semibold text-white shadow-lg"
+    ></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
